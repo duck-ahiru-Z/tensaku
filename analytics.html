@@ -1,0 +1,30 @@
+<script>
+(() => {
+  if (window.location.hostname !== "hidariude.streamlit.app") return;
+  if (window.__ahiruTensakuAnalytics) return;
+  window.__ahiruTensakuAnalytics = true;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  let referrer = "";
+  try {
+    const url = new URL(document.referrer);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      referrer = url.origin + url.pathname;
+    }
+  } catch {}
+  window.gtag("js", new Date());
+  window.gtag("config", "G-RQ7XD43X2Q", {
+    page_location: "https://hidariude.streamlit.app/",
+    page_title: "受験生向け英訳添削",
+    page_referrer: referrer,
+    send_page_view: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=G-RQ7XD43X2Q";
+  document.head.appendChild(tag);
+})();
+</script>
