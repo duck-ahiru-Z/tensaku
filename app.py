@@ -5,9 +5,12 @@ import random
 import time
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
+from analytics import render_analytics
 
 # --- 設定と初期化 ---
 st.set_page_config(page_title="受験生向け英訳添削", layout="wide")
+
+render_analytics()
 
 # --- CSS設定 (スマホ対応・全画面中央表示) ---
 st.markdown("""
